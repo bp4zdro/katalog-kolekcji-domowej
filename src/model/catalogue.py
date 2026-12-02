@@ -13,9 +13,15 @@ Raises:
 """
 
 class Catalogue:
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self,
+            entry_saver: EntrySaver,
+            entry_loader: EntryLoader,
+            *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+
         self._entries = list()
+        self.entry_saver = entry_saver
+        self.entry_loader = entry_loader
     
     def __str__(self):
         s = ""
@@ -67,4 +73,28 @@ class Catalogue:
             if e.info.title == title:
                 return e
         return None
+
+    def load_entries(self) -> None:
+        """Ładuje wpisy korzystając z posiadanego obiektu ładującego
+
+        Raises:
+            AttributeError: katalog nie posiada obiektu ładującego wpisy
+        """
+        
+        if self.entry_loader is None:
+            raise AttributeError("Catalogue object doesn't have an EntryLoader")
+
+        self._entries = self.entry_loader.load()
+
+    def save_entries(self) -> None:
+        """Zpaisuje wpisy korzystając z posiadanego obiektu zapisującego
+
+        Raises:
+            AttributeError: katalog nie posiada obiektu zapisującego wpisy
+        """
+        
+        if self.entry_saver is None:
+            raise AttributeError("Catalogue object doesn't have an EntrySaver")
+    
+        self.entry_saver.save(self._entries)
     

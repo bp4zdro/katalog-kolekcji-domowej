@@ -56,6 +56,19 @@ class ConsoleView:
                     print("Entry not found")
                 else:
                     print(f"Entry \"{tokens[1]}\" removed")
+
+            case "SAVE":
+                try:
+                    self.catalogue.save_entries()
+                except AttributeError:
+                    print("Catalogue has no saving capability")
+
+            case "LOAD":
+                try:
+                    self.catalogue.load_entries()
+                except AttributeError:
+                    print("Catalogue has no loading capability")
+
             
             case _:
                 raise ValueError("Unknown input command")
