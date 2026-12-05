@@ -18,6 +18,22 @@ class EntrySaver(ABC):
     def save(self, entries: List[Entry]) -> None: pass
 
 '''
+JSON file access
+'''
+class JSONEntryLoader(EntryLoader):
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+
+    def load(self) -> List[Entry]: pass
+    
+
+class JSONEntrySaver(EntrySaver):
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+
+    def save(self, entries: List[Entry]) -> None: pass
+
+'''
 JSON Printer
 '''
 class EntryPrinter(EntrySaver):
@@ -25,7 +41,7 @@ class EntryPrinter(EntrySaver):
         super().__init__(*args, **kwargs)
         
     def save(self, entries: List[Entry]) -> None:
-        print([f"mocksave:{e}" for e in entries])
+        print([f"SAVEAS:{e.to_dict()}" for e in entries])
 
     
     
