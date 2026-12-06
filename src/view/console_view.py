@@ -66,6 +66,8 @@ class ConsoleView:
                     print("Saved entries")
                 except AttributeError:
                     print("Catalogue has no saving capability")
+                except FileNotFoundError as fnfe:
+                    print(e)
 
             case "LOAD":
                 try:
@@ -73,6 +75,8 @@ class ConsoleView:
                     print("Loaded entries")
                 except AttributeError:
                     print("Catalogue has no loading capability")
+                except FileNotFoundError as fnfe:
+                    print(e)
 
             
             case _:
