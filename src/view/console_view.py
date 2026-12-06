@@ -38,7 +38,10 @@ class ConsoleView:
                 return True
 
             case "LIST":
-                print(self.catalogue)
+                if self.catalogue.entries_size() != 0:
+                    print(self.catalogue)
+                else:
+                    print("Catalogue empty")
             
             case "ADD":
                 info = EntryInfo("type", "title", "desc", "authors", "year")
@@ -60,12 +63,14 @@ class ConsoleView:
             case "SAVE":
                 try:
                     self.catalogue.save_entries()
+                    print("Saved entries")
                 except AttributeError:
                     print("Catalogue has no saving capability")
 
             case "LOAD":
                 try:
                     self.catalogue.load_entries()
+                    print("Loaded entries")
                 except AttributeError:
                     print("Catalogue has no loading capability")
 

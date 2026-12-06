@@ -31,6 +31,14 @@ class Catalogue:
                 s += '\n'
         return s
 
+    def entries_size(self) -> int:
+        """Zwraca ilość wpisów w katalogu
+
+            Returns:
+                int: Ilość wpisów w katalogu
+        """
+        return len(self._entries)
+
     def add_entry(self, entry: Entry) -> None:
         """Dodaje wpis do katalogu
 
