@@ -14,8 +14,8 @@ class ConsoleView:
             try:
                 if self.process_input(inpt):
                     break
-            except ValueError as e:
-                print(e)
+            except Exception as e:
+                print("Unexpected exception:", e)
 
     def process_input(self, input: str) -> bool:
         """Przetwarza ciąg argumentów wejściowych i komunikuje się z katalogiem
@@ -26,9 +26,6 @@ class ConsoleView:
         
         Returns:
             (bool): Czy wpisana została komenda zamknięcia widoku
-
-        Raises:
-            ValueError: Niepoprawny argument wejściowy
         """
 
         tokens = input.split(' ')
@@ -62,8 +59,9 @@ class ConsoleView:
 
             case "SAVE":
                 try:
+                    amount = self.catalogue.entries_size()
                     self.catalogue.save_entries()
-                    print("Saved entries")
+                    print(f"Saved {amount} entries")
                 except AttributeError:
                     print("Catalogue has no saving capability")
                 except FileNotFoundError as fnfe:
@@ -72,14 +70,19 @@ class ConsoleView:
             case "LOAD":
                 try:
                     self.catalogue.load_entries()
-                    print("Loaded entries")
+                    amount = self.catalogue.entries_size()
+                    print(f"Loaded {amount} entries")
                 except AttributeError:
                     print("Catalogue has no loading capability")
                 except FileNotFoundError as fnfe:
                     print(e)
 
-            
+            case "CLEAR":
+                amount = self.catalogue.entries_size()
+                self.catalogue.clear_entries()
+                print("Cleared", amount, "entries")
+
             case _:
-                raise ValueError("Unknown input command")
+                print("Unknown input command")
         
         return False

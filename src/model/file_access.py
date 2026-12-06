@@ -65,7 +65,7 @@ class JSONEntrySaver(EntrySaver):
                 raise FileNotFoundError("Cannot open file " + JSONFILEPATH)
             entrydatas = [e.to_dict() for e in entries]
 
-            json.dump(entrydatas, f)
+            json.dump(entrydatas, f, indent=4)
 
 
 '''
