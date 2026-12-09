@@ -17,18 +17,18 @@ class ConsoleView:
             except Exception as e:
                 print("Unexpected exception:", e)
 
-    def process_input(self, input: str) -> bool:
+    def process_input(self, command: str) -> bool:
         """Przetwarza ciąg argumentów wejściowych i komunikuje się z katalogiem
         drukując wyniki do konsoli
             
         Args:
-            input (str): Ciąg argumentów wejściowych
+            command (str): Ciąg argumentów wejściowych
         
         Returns:
             (bool): Czy wpisana została komenda zamknięcia widoku
         """
 
-        tokens = input.split(' ')
+        tokens = command.split(' ')
 
         match tokens[0]:
             case "EXIT":
@@ -41,21 +41,38 @@ class ConsoleView:
                     print("Catalogue empty")
             
             case "ADD":
-                info = EntryInfo("type", "title", "desc", "authors", "year")
+                print("[WIP] Adding EntryInfo")
+                e_type: str = input("type: ")
+                if not e_type:
+                    print("must provide type")
+                    return False
+                e_title = input("title: ")
+                e_desc = input("description: ")
+                e_authors = input("authors: ")
+                e_year = input("year published: ")
+
+                info = EntryInfo(e_type, e_title, e_desc, e_authors, e_year)
                 entry = PhysicalEntry(info)
                 self.catalogue.add_entry(entry)
+                print("Added entry:\n", entry)
             
             case "DEL":
                 if len(tokens) < 2:
                     raise ValueError("Not enough input arguments")
                 
                 entry = self.catalogue.find_entry_by_title(tokens[1])
-                try:
+                if entry is None:
+                    print(f"Entry titled \"{tokens[1]}\" not found")
+                    return False
+
+                print("Remove entry?\n", entry)
+                confirm = input("[Y/N] > ")
+
+                if confirm == 'Y':
                     self.catalogue.remove_entry(entry)
-                except ValueError:
-                    print("Entry not found")
+                    print("Entry removed")
                 else:
-                    print(f"Entry \"{tokens[1]}\" removed")
+                    print("Deletion cancelled")
 
             case "SAVE":
                 try:
