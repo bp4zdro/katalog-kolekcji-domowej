@@ -39,6 +39,25 @@ class TestCatalogue(unittest.TestCase):
         self.assertEqual(len(cat._entries), 1, "Entries list has wrong size")
         self.assertEqual(vars(ent), vars(cat._entries[0]), "Entry in catalogue differs from entry being added")
 
+    def test_remove_entry(self):
+            cat = Catalogue(entry_saver=None, entry_loader=None)
+            ent = PhysicalEntry(sample_entry_info())
+
+            cat.add_entry(ent)
+            cat.remove_entry(cat._entries[0])
+
+            self.assertEqual(len(cat._entries), 0, "Entries list not empty")
+
+    def test_clear_entries(self):
+            cat = Catalogue(entry_saver=None, entry_loader=None)
+            ent = PhysicalEntry(sample_entry_info())
+            
+            cat.add_entry(ent)
+            cat.add_entry(ent)
+            cat.clear_entries()
+
+            self.assertEqual(len(cat._entries), 0, "Entries list not empty")
+
     def test_find_by_title(self):
         cat = Catalogue(entry_saver=None, entry_loader=None)
         ent = PhysicalEntry(sample_entry_info())
