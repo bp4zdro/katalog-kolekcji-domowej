@@ -82,7 +82,7 @@ class ConsoleView:
                 except AttributeError:
                     print("Catalogue has no saving capability")
                 except FileNotFoundError as fnfe:
-                    print(e)
+                    print(fnfe)
 
             case "LOAD":
                 try:
@@ -92,7 +92,7 @@ class ConsoleView:
                 except AttributeError:
                     print("Catalogue has no loading capability")
                 except FileNotFoundError as fnfe:
-                    print(e)
+                    print(fnfe)
 
             case "CLEAR":
                 amount = self.catalogue.entries_size()

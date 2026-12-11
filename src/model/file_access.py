@@ -3,7 +3,9 @@ from abc import ABC, abstractmethod
 from src.model.entry import Entry
 import json
 
-JSONFILEPATH = r"database\entries.json"
+JSONFILEPATH: str      = r"database\entries.json"
+TEST_JSONFILEPATH: str = r"database\test_entries.json"
+
 
 class EntryLoader(ABC):
     def __init__(self, *args, **kwargs) -> None:
@@ -23,21 +25,22 @@ class EntrySaver(ABC):
 JSON file access
 '''
 class JSONEntryLoader(EntryLoader):
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self, path: str, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        self.path = path
 
     def load(self) -> List[Entry]:
-        """Wczytuje wpisy z pliku JSON pod ścieżką w stałej JSONFILEPATH
+        """Wczytuje wpisy z pliku JSON pod ścieżką w zmiennej path
             
         Returns:
             (List[Entry]): lista zainicjalizowanych wpisów wczytana z pliku
 
         Raises:
-            FileNotFoundError: nie znaleziono pliku pod ścieżką JSONFILEPATH
+            FileNotFoundError: nie znaleziono pliku pod ścieżką zmiennej path
         """
-        with open(JSONFILEPATH, 'r') as f:
+        with open(self.path, 'r') as f:
             if f is None:
-                raise FileNotFoundError("Cannot open file " + JSONFILEPATH)
+                raise FileNotFoundError("Cannot open file " + self.path)
             data = json.load(f)
 
             entries = list()
@@ -48,21 +51,22 @@ class JSONEntryLoader(EntryLoader):
     
 
 class JSONEntrySaver(EntrySaver):
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self, path: str, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        self.path = path
 
     def save(self, entries: List[Entry]) -> None:
-        """Zapisuje wpisy do pliku JSON pod ścieżką w stałej JSONFILEPATH
+        """Zapisuje wpisy do pliku JSON pod ścieżką w zmiennej path
             
         Args:
             entries (List[Entry]): lista zainicjalizowanych wpisów do zapisu do pliku JSON
 
         Raises:
-            FileNotFoundError: nie znaleziono pliku pod ścieżką JSONFILEPATH
+            FileNotFoundError: nie znaleziono pliku pod ścieżką zmiennej path
         """
-        with open(JSONFILEPATH, 'w') as f:
+        with open(self.path, 'w') as f:
             if f is None:
-                raise FileNotFoundError("Cannot open file " + JSONFILEPATH)
+                raise FileNotFoundError("Cannot open file " + self.path)
             entrydatas = [e.to_dict() for e in entries]
 
             json.dump(entrydatas, f, indent=4)
