@@ -2,5 +2,8 @@
 *\__pycache__
 \database
 
+\build
+\dist
+
 \.vscode
 \.idea
