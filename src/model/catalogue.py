@@ -1,5 +1,6 @@
 from src.model.entry import Entry, EntryInfo
 from src.model.file_access import EntrySaver, EntryLoader
+from copy import copy
 
 """desc
     
@@ -48,7 +49,7 @@ class Catalogue:
         """
 
         if not entry in self._entries:
-            self._entries.append(entry)
+            self._entries.append(copy(entry))
 
     def remove_entry(self, entry: Entry) -> None:
         """Usuwa pierwszy pasujący wpis z katalogu
