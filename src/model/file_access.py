@@ -3,8 +3,8 @@ from abc import ABC, abstractmethod
 from src.model.entry import Entry
 import json
 
-JSONFILEPATH: str      = r"database\entries.json"
-TEST_JSONFILEPATH: str = r"database\test_entries.json"
+JSONFILEPATH: str      = r".\database\entries.json"
+TEST_JSONFILEPATH: str = r".\database\test_entries.json"
 
 
 class EntryLoader(ABC):
@@ -38,16 +38,17 @@ class JSONEntryLoader(EntryLoader):
         Raises:
             FileNotFoundError: nie znaleziono pliku pod ścieżką zmiennej path
         """
-        with open(self.path, 'r') as f:
-            if f is None:
-                raise FileNotFoundError("Cannot open file " + self.path)
-            data = json.load(f)
+        try:
+            with open(self.path, 'r') as f:
+                data = json.load(f)
 
-            entries = list()
-            for entrydata in data:
-                entries.append(Entry.from_dict(entrydata))
-            
-            return entries
+                entries = list()
+                for entrydata in data:
+                    entries.append(Entry.from_dict(entrydata))
+                
+                return entries
+        except OSError:
+             raise FileNotFoundError("Cannot open file " + self.path)
     
 
 class JSONEntrySaver(EntrySaver):
@@ -64,12 +65,13 @@ class JSONEntrySaver(EntrySaver):
         Raises:
             FileNotFoundError: nie znaleziono pliku pod ścieżką zmiennej path
         """
-        with open(self.path, 'w') as f:
-            if f is None:
-                raise FileNotFoundError("Cannot open file " + self.path)
-            entrydatas = [e.to_dict() for e in entries]
+        try:
+            with open(self.path, 'w') as f:
+                entrydatas = [e.to_dict() for e in entries]
 
-            json.dump(entrydatas, f, indent=4)
+                json.dump(entrydatas, f, indent=4)
+        except:
+            raise FileNotFoundError("Cannot open file " + self.path)
 
 
 '''

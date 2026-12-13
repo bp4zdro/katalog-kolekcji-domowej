@@ -8,4 +8,7 @@ Testy napisane przy pomocy biblioteki wbudowanej `unittest` można uruchomić z 
 python -m unittest discover -s .\test
 ```
 
+Wykorzystanie LLM:
+- Utworzenie skryptów test.yml, release.yml, sprawdzone i poprawione ręcznie (Gemini)
+
 TBD
