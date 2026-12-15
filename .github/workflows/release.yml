@@ -3,7 +3,7 @@ name: Release Ubuntu + Windows
 on:
   push:
     tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]*.[0-9]*.[0-9]*"
 
 jobs:
   build-binaries:
@@ -43,10 +43,10 @@ jobs:
         shell: bash
         run: |
           VERSION="${GITHUB_REF_NAME}"
-          ARTIFACT_NAME="app-${VERSION}-${{ matrix.platform }}${{ matrix.ext }}"
+          ARTIFACT_NAME="katalog-${VERSION}-${{ matrix.platform }}${{ matrix.ext }}"
           pyinstaller --onefile --name "katalog" ./main.py
           mkdir -p artifacts
-          cp "dist/app${{ matrix.ext }}" "artifacts/${ARTIFACT_NAME}"
+          cp "dist/katalog${{ matrix.ext }}" "artifacts/${ARTIFACT_NAME}"
 
       - name: Upload built binary as artifact
         uses: actions/upload-artifact@v4
@@ -71,5 +71,5 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: release-assets/*
-          generate_release_notes: true
+          generate_release_notes: false
           fail_on_unmatched_files: true
