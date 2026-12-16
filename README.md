@@ -1,4 +1,6 @@
 # katalog-kolekcji-domowej
+*[WIP]* 
+
 Projekt wykonany w ramach przedmiotu Zaawansowane Programowanie Obiektowe (Automatyka i Robotyka, sem. 3.)
 
 Aplikacja pozwala na katalogowanie multimediów (filmów, książek, muzyki, gier) fizycznych i cyfrowych, zarządzanie statusem wypożyczeń i zapis listy mediów do pliku JSON.
